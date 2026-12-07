@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clientes Elaplas Paraguai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: direct sales tool, practical, confident
+   IDEA: an industrial parts catalogue index / call sheet
+   PICTURE: sector bars that double as filters, then the call list itself
+   COLOUR and TYPE: Elaplas PU orange on deep navy band, white list; Archivo
+   LAYOUT: navy header band with figures + sector bars, sticky controls, list */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1524);--ink:light-dark(#101a2e,#e8ecf4);--mut:light-dark(#5a6478,#9aa5ba);--line:light-dark(#e4e7ee,#243049);--navy:#14213d;--or:#f26a1b;--orl:light-dark(#fff1e8,#3a2414);--wa:#1c9d55;--card:light-dark(#f6f7fa,#152039)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{background:var(--navy);color:#fff}
+h1{font-size:clamp(30px,4.4vw,48px);line-height:1.05;margin:0 0 10px;font-weight:800;text-wrap:balance}
+.lead{color:#c9d1e3;max-width:66ch;margin:0}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.figs{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:22px}
+.figs b{display:block;font-size:clamp(28px,3.4vw,40px);line-height:1;color:var(--or);font-variant-numeric:tabular-nums}
+.figs span{font-size:14px;color:#c9d1e3}
+.bars{display:grid;gap:6px}
+.bar{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 4.2em;gap:10px;align-items:center;background:none;border:0;color:#fff;font:inherit;font-size:14px;text-align:left;padding:5px 6px;border-radius:8px;cursor:pointer;min-height:34px}
+.bar:hover,.bar:focus-visible{background:#ffffff14;outline:none}
+.bar.on{background:#ffffff22}
+.bar i{display:block;height:12px;border-radius:6px;background:var(--or)}
+.bar em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;color:#c9d1e3}
+.ctl{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px max(5vw,16px)}
+.ctl .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+input[type=search],select{font:inherit;font-size:16px;height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+input[type=search]{flex:1 1 240px}
+select{flex:0 1 220px}
+label.tg{display:flex;align-items:center;gap:8px;height:44px;padding:0 12px;border-radius:10px;background:var(--card);border:1px solid var(--line);cursor:pointer;font-size:15px}
+label.tg input{width:18px;height:18px;accent-color:var(--wa)}
+button.b{font:inherit;font-size:15px;height:44px;padding:0 16px;border-radius:10px;border:0;background:var(--or);color:#fff;font-weight:600;cursor:pointer}
+button.b.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.count{font-size:14px;color:var(--mut);margin-left:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--mut);font-weight:600;padding:10px 8px;border-bottom:2px solid var(--line)}
+td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n{font-weight:600}
+td.n small{display:block;font-weight:400;color:var(--mut);font-size:13px}
+.tag{display:inline-block;font-size:13px;padding:2px 8px;border-radius:20px;background:var(--orl);white-space:nowrap}
+a.wa{display:inline-flex;align-items:center;gap:6px;color:#fff;background:var(--wa);text-decoration:none;padding:6px 12px;border-radius:20px;font-weight:600;font-size:14px;white-space:nowrap}
+a.wa svg{width:16px;height:16px}
+.ph{white-space:nowrap;color:var(--mut);font-size:14px}
+.more{display:flex;justify-content:center;padding:22px 0 8px}
+.note{font-size:13px;color:var(--mut);max-width:80ch}
+.empty{padding:40px 0;text-align:center;color:var(--mut)}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+#toast.on{opacity:1}
+@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.bar{grid-template-columns:minmax(0,9em) minmax(0,1fr) 3.6em;font-size:13px}.count{margin-left:0;width:100%}
+table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-size:13px}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap top">
+  <div>
+    <h1>Possíveis clientes Elaplas no Paraguai</h1>
+    <p class="lead">Empresas que compram ou revendem peças, máquinas e materiais onde o poliuretano da Elaplas entra. Toque no setor para filtrar e no botão verde para abrir a conversa no WhatsApp.</p>
+    <div class="figs" id="figs"><div><b>…</b><span>carregando a lista</span></div></div>
+  </div>
+  <div class="bars" id="bars" aria-label="Contatos por setor"></div>
+</div></header>
+
+<div class="ctl"><div class="wrap">
+  <input type="search" id="q" placeholder="Buscar empresa, produto ou cidade" aria-label="Buscar">
+  <select id="sec" aria-label="Setor"><option value="">Todos os setores</option></select>
+  <select id="dep" aria-label="Departamento"><option value="">Todo o Paraguai</option></select>
+  <label class="tg"><input type="checkbox" id="wa"> Só com WhatsApp</label>
+  <button class="b ghost" id="copy" type="button">Copiar números</button>
+  <span class="count" id="count"></span>
+</div></div>
+
+<main class="band" style="padding-top:12px"><div class="wrap">
+  <table class="stack">
+    <thead><tr><th>Empresa</th><th>Produto Elaplas</th><th>Setor</th><th>WhatsApp</th><th>Cidade</th></tr></thead>
+    <tbody id="tb"></tbody>
+  </table>
+  <div class="more"><button class="b" id="more" type="button" hidden>Mostrar mais 100</button></div>
+  <p class="note">Fontes: pesquisa nos sites das empresas e diretórios (marcadas "pesquisa"), associações setoriais, e o cadastro de fornecedores das compras públicas do Paraguai (DNCP, 2020 a 2026, dados abertos). O setor dos fornecedores DNCP foi inferido pelo que venderam ao governo e pode errar. Celulares paraguaios (09xx) viram link de WhatsApp, mas o número pode não ter WhatsApp ativo: confirme antes de disparos em massa.</p>
+</div></main>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const ico='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg>';
+const SRC=['DNCP','pesquisa','associação'];
+let D=[],F=[],shown=0,sel='';
+const msg=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2200)};
+function fmt(w){return '+595 '+w.slice(0,3)+' '+w.slice(3)}
+function row(r){
+  const wa=r[3]?`<a class="wa" href="https://wa.me/595${esc(r[3])}?text=${encodeURIComponent('Hola, le escribo de Elaplas, fábrica de poliuretano en Paraguay.')}" target="_blank" rel="noopener">${ico}${esc(fmt(r[3]))}</a>`:(r[4]?`<span class="ph">${esc(r[4])}</span>`:'');
+  const place=[r[5],r[6]&&r[6]!==r[5]?r[6]:''].filter(Boolean).join(', ');
+  return `<tr><td class="n" data-l="Empresa">${esc(r[0])}<small>${esc(SRC[r[7]])}</small></td><td data-l="Produto">${esc(r[1])}</td><td data-l="Setor"><span class="tag">${esc(r[2])}</span></td><td data-l="WhatsApp">${wa}</td><td data-l="Cidade">${esc(place)}</td></tr>`;
+}
+function apply(){
+  const q=norm($('q').value).trim(),s=$('sec').value,d=$('dep').value,w=$('wa').checked;
+  F=D.filter(r=>(!s||r[2]===s)&&(!d||r[6]===d)&&(!w||r[3])&&(!q||r._k.includes(q)));
+  shown=0;$('tb').innerHTML='';page();
+  $('count').textContent=F.length.toLocaleString('pt-BR')+' contatos · '+F.filter(r=>r[3]).length.toLocaleString('pt-BR')+' com WhatsApp';
+  document.querySelectorAll('.bar').forEach(b=>b.classList.toggle('on',b.dataset.s===s));
+}
+function page(){
+  const chunk=F.slice(shown,shown+100);shown+=chunk.length;
+  if(!F.length){$('tb').innerHTML='<tr><td colspan="5" class="empty">Nenhum contato com esses filtros.</td></tr>'}
+  else $('tb').insertAdjacentHTML('beforeend',chunk.map(row).join(''));
+  $('more').hidden=shown>=F.length;
+}
+function init(){
+  D.forEach(r=>r._k=norm(r.slice(0,7).join(' ')));
+  const by={};D.forEach(r=>by[r[2]]=(by[r[2]]||0)+1);
+  const secs=Object.keys(by).sort((a,b)=>by[b]-by[a]);const mx=by[secs[0]];
+  $('bars').innerHTML=secs.map(s=>`<button class="bar" type="button" data-s="${esc(s)}"><span>${esc(s)}</span><i style="width:${Math.max(2,by[s]/mx*100)}%"></i><em>${by[s].toLocaleString('pt-BR')}</em></button>`).join('');
+  $('sec').insertAdjacentHTML('beforeend',secs.map(s=>`<option>${esc(s)}</option>`).join(''));
+  const deps=[...new Set(D.map(r=>r[6]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es'));
+  $('dep').insertAdjacentHTML('beforeend',deps.map(s=>`<option>${esc(s)}</option>`).join(''));
+  const wa=D.filter(r=>r[3]).length;
+  $('figs').innerHTML=`<div><b>${D.length.toLocaleString('pt-BR')}</b><span>contatos</span></div><div><b>${wa.toLocaleString('pt-BR')}</b><span>com WhatsApp</span></div><div><b>${secs.length}</b><span>setores</span></div>`;
+  $('bars').addEventListener('click',e=>{const b=e.target.closest('.bar');if(!b)return;$('sec').value=$('sec').value===b.dataset.s?'':b.dataset.s;apply();});
+  apply();
+}
+$('q').addEventListener('input',apply);$('sec').addEventListener('change',apply);$('dep').addEventListener('change',apply);$('wa').addEventListener('change',apply);
+$('more').addEventListener('click',page);
+$('copy').addEventListener('click',async()=>{
+  const nums=F.filter(r=>r[3]).map(r=>'+595'+r[3]+'\t'+r[0]).join('\n');
+  try{await navigator.clipboard.writeText(nums);msg(F.filter(r=>r[3]).length+' números copiados')}catch(e){msg('Não foi possível copiar neste navegador')}
+});
+fetch('clientes.json').then(r=>r.json()).then(j=>{D=j;init()}).catch(()=>{$('figs').innerHTML='<div><span>Não foi possível carregar a lista.</span></div>'});
+}
+</script>
+</body>
+</html>
